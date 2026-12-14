@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="베를린 생활부터 노타에서의 첫 업무까지, 지도에서 길을 찾듯 탐색하는 WELL 인턴 적응 가이드">
+  <title>WELL 인턴 적응 지도 | Nota</title>
+  <style>
+    :root{
+      color-scheme:light;
+      --ink:#192342;--muted:#64708b;--blue:#2455e8;--blue-dark:#173fc3;
+      --line:#dce4f2;--paper:#fff;--bg:#f5f7fb;--sky:#e5f2fc;--mint:#e4f6ed;
+      --shadow:0 20px 60px rgba(32,59,114,.11)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    a{color:var(--blue)}
+    a:hover{text-decoration-thickness:2px}
+    button:focus-visible,a:focus-visible{outline:3px solid #fc9f49;outline-offset:3px}
+    .shell{width:min(1460px,calc(100% - 48px));margin:auto}
+    .site-header{border-bottom:1px solid #e6ebf4;background:rgba(255,255,255,.92)}
+    .header-inner{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:var(--ink)}
+    .brand-mark{font-size:27px;font-weight:900;letter-spacing:-.08em;line-height:1}
+    .brand-mark span{color:#1599d1}
+    .brand-rule{width:1px;height:24px;background:#ccd5e5}
+    .brand-name{font-size:14px;font-weight:750;letter-spacing:-.03em}
+    .header-actions{display:flex;align-items:center;gap:18px}
+    .header-note{color:var(--muted);font-size:12px;font-weight:650}
+    .print-button{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #c9d5ea;border-radius:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:750;white-space:nowrap}
+    .print-button:hover{border-color:var(--blue);color:var(--blue)}
+    .hero{position:relative;display:grid;grid-template-columns:1fr 340px;align-items:center;min-height:320px;gap:30px;padding:51px 0 42px;overflow:hidden}
+    .hero-copy{position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:21px;height:2px;background:currentColor}
+    .hero h1{margin:18px 0 14px;font-size:clamp(38px,4.2vw,66px);line-height:1.16;letter-spacing:-.07em;font-weight:860;word-break:keep-all}
+    .hero h1 em{font-style:normal;color:var(--blue)}
+    .hero p{max-width:620px;margin:0;color:#58657d;font-size:clamp(15px,1.3vw,18px);line-height:1.75;word-break:keep-all}
+    .hero-art{position:relative;align-self:stretch;min-height:245px}
+    .hero-orbit{position:absolute;width:262px;height:262px;left:45px;top:3px;border-radius:50%;background:#dfebff}
+    .hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px dashed #a7bee9;border-radius:50%}
+    .hero-orbit:before{inset:23px}
+    .hero-orbit:after{inset:52px}
+    .hero-art img{position:absolute;z-index:1;width:245px;height:245px;object-fit:contain;right:43px;top:16px;filter:drop-shadow(0 19px 16px rgba(37,71,159,.14))}
+    .spark{position:absolute;z-index:2;display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#fff;box-shadow:0 7px 20px rgba(34,66,136,.13);font-size:18px}
+    .spark.one{left:16px;top:60px;transform:rotate(-12deg)}.spark.two{right:13px;top:40px;transform:rotate(9deg)}.spark.three{left:48px;bottom:15px;transform:rotate(9deg)}
+    .explorer{padding-bottom:54px}
+    .explorer-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:19px}
+    .explorer-head h2{margin:0;font-size:24px;letter-spacing:-.05em}
+    .explorer-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+    .mode-switch{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 5px 16px rgba(34,64,126,.04)}
+    .mode-switch button{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:10px 19px;font-size:14px;font-weight:800;white-space:nowrap}
+    .mode-switch button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 11px rgba(36,85,232,.24)}
+    .guide-layout{display:grid;grid-template-columns:219px minmax(0,1.27fr) minmax(330px,.92fr);gap:16px;align-items:stretch}
+    .route-panel,.map-panel,.detail-panel{min-width:0;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 8px 26px rgba(39,66,119,.035)}
+    .route-panel{display:flex;flex-direction:column;min-height:575px;padding:22px 14px}
+    .route-title{padding:0 10px 14px;color:#8a95a8;font-size:11px;font-weight:850;letter-spacing:.12em}
+    .route-list{display:flex;flex-direction:column;gap:5px}
+    .route-button{width:100%;display:flex;align-items:center;gap:10px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:#5d6981;text-align:left;font-size:13px;font-weight:750;line-height:1.35;white-space:nowrap}
+    .route-button:hover{background:#f4f7fd;color:var(--blue)}
+    .route-button.active{background:#eaf0ff;color:var(--blue)}
+    .route-num{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:#f0f3f9;color:#8995a8;font-size:10px;font-weight:900}
+    .route-button.active .route-num{background:var(--blue);color:#fff}
+    .route-tip{margin-top:auto;margin-inline:8px;padding:16px 13px;border-radius:12px;background:#f4f7fc;color:#52617d}
+    .route-tip strong{display:block;color:var(--ink);font-size:12px;margin-bottom:6px}
+    .route-tip p{margin:0;font-size:11px;line-height:1.6;word-break:keep-all}
+    .map-panel{position:relative;overflow:hidden;min-height:575px;background:#eaf2f8}
+    .map-top{position:absolute;z-index:5;left:21px;right:21px;top:19px;display:flex;justify-content:space-between;align-items:start;gap:12px}
+    .map-label{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(221,230,241,.95);border-radius:10px;background:rgba(255,255,255,.94);color:#334361;font-size:11px;font-weight:800;box-shadow:0 3px 12px rgba(34,58,107,.06)}
+    .map-label .live-dot{width:7px;height:7px;border-radius:50%;background:#37a879;box-shadow:0 0 0 3px #def3e9}
+    .map-count{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.9);color:#6b7891;font-size:11px;font-weight:750}
+    .map-canvas{position:absolute;inset:0;overflow:hidden}
+    .map-scene{position:absolute;inset:0;width:100%;height:100%}
+    .borough-map{position:absolute;inset:0;width:100%;height:100%;background:#eaf3f8}
+    .borough-group{cursor:pointer;outline:none}
+    .borough-shape{stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;transition:fill .16s,stroke .16s}
+    .borough-group:hover .borough-shape,.borough-group:focus-visible .borough-shape{fill:#b5ccff;stroke:var(--blue)}
+    .borough-group.selected .borough-shape{fill:#8fb0ff;stroke:var(--blue);stroke-width:3}
+    .borough-label{fill:#304362;font-size:11px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+    .office-dot{fill:#2455e8;stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke}
+    .office-ring{fill:none;stroke:#2455e8;stroke-width:2;opacity:.5;vector-effect:non-scaling-stroke}
+    .office-tag{fill:#fff;stroke:#bcd0fa;stroke-width:1.5}
+    .office-tag-text{fill:#173fc3;font-size:11px;font-weight:900}
+    .borough-map-link{cursor:pointer}
+    .borough-map-link:focus-visible{outline:3px solid #fc9f49}
+    .map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(99,136,172,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(99,136,172,.08) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 85%,transparent)}
+    .map-pin{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;padding:0;border:0;background:transparent;transform:translate(-50%,-50%);color:var(--ink)}
+    .pin-icon{display:grid;place-items:center;width:46px;height:46px;border:3px solid #fff;border-radius:17px;background:#fff;box-shadow:0 7px 18px rgba(31,59,121,.19);font-size:21px;transition:transform .18s,background .18s}
+    .pin-text{padding:6px 9px;border:1px solid #e2e8f1;border-radius:8px;background:rgba(255,255,255,.97);box-shadow:0 4px 12px rgba(30,57,108,.09);font-size:11px;font-weight:800;white-space:nowrap}
+    .map-pin:hover .pin-icon{transform:translateY(-4px)}
+    .map-pin.active .pin-icon{background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 9px 20px rgba(36,85,232,.3)}
+    .map-pin.active .pin-text{border-color:#b7c8fa;color:var(--blue)}
+    .map-foot{position:absolute;z-index:4;right:17px;bottom:17px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.9);color:#6d7b91;font-size:10px;font-weight:700}
+    .detail-panel{display:flex;flex-direction:column;min-height:575px;padding:27px 26px 20px}
+    .detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .detail-kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.12em}
+    .detail-index{color:#9ba7ba;font-size:11px;font-weight:800}
+    .detail-panel h3{margin:17px 0 10px;font-size:clamp(24px,2.1vw,30px);line-height:1.28;letter-spacing:-.055em;word-break:keep-all}
+    .detail-lead{margin:0 0 18px;color:#68758e;font-size:13px;line-height:1.7;word-break:keep-all}
+    .detail-body{overflow:auto;max-height:390px;padding-right:3px;scrollbar-color:#b6c4df transparent;scrollbar-width:thin}
+    .detail-body h4{margin:20px 0 8px;font-size:13px;letter-spacing:-.02em}
+    .detail-body h4:first-child{margin-top:0}
+    .detail-body p{margin:8px 0;color:#52617a;font-size:12px;line-height:1.65;word-break:keep-all}
+    .detail-body ul,.detail-body ol{margin:8px 0;padding-left:19px;color:#52617a;font-size:12px;line-height:1.65}
+    .detail-body li{margin:5px 0;word-break:keep-all}
+    .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:3px 0 14px}
+    .fact{padding:12px;border:1px solid #e3eaf5;border-radius:11px;background:#f7f9fd}
+    .fact strong{display:block;color:var(--ink);font-size:17px;line-height:1.2}
+    .fact span{display:block;margin-top:5px;color:#7a879e;font-size:10px;line-height:1.4}
+    .note{padding:12px 13px;border-left:3px solid #f3af52;border-radius:7px;background:#fff8eb;color:#735d3f!important}
+    .info-box{padding:13px 15px;border:1px solid #dfe9fa;border-radius:11px;background:#f4f8ff}
+    .info-box strong{color:var(--ink);font-size:12px}
+    .info-box p{margin-bottom:0}
+    .area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0}
+    .area-grid button{padding:9px;border:1px solid #dae4f3;border-radius:8px;background:#fff;color:#5a6981;font-size:11px;font-weight:750;text-align:left}
+    .area-grid button[aria-pressed="true"]{border-color:#7da2f6;background:#ebf1ff;color:var(--blue)}
+    .neighborhood-profile{margin-top:12px;padding-top:11px;border-top:1px solid #dfe9fa}
+    .neighborhood-profile h4{margin:0 0 7px;font-size:12px;color:var(--ink)}
+    .neighborhood-profile p{margin:5px 0}
+    .rent-level{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#e8efff;color:#2455e8;font-size:10px;font-weight:800;vertical-align:middle}
+    .rent-table{width:100%;border-collapse:collapse;margin:10px 0 13px;font-size:12px;color:#52617a}
+    .rent-table th,.rent-table td{padding:7px 8px;border-bottom:1px solid #e3eaf5;text-align:left}
+    .rent-table th{background:#f4f7fc;color:#334361;font-weight:800}
+    .source-row{margin-top:auto;padding-top:16px;border-top:1px solid #e8edf5}
+    .source-row span{display:block;margin-bottom:7px;color:#9aa6b8;font-size:10px;font-weight:800;letter-spacing:.08em}
+    .source-row a{display:inline-block;margin:0 10px 5px 0;color:#3662c4;font-size:11px;font-weight:700;text-decoration:none}
+    .source-row a:hover{text-decoration:underline}
+    .below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .below-card{padding:22px 24px;border:1px solid var(--line);border-radius:17px;background:#fff}
+    .below-card .small{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.1em}
+    .below-card h3{margin:8px 0;font-size:18px;letter-spacing:-.04em}
+    .below-card p{margin:0;color:#68758e;font-size:12px;line-height:1.7;word-break:keep-all}
+    .below-card a{font-size:12px;font-weight:750;text-decoration:none}
+    .footer{border-top:1px solid #e4e9f2;padding:24px 0 34px;color:#8a95a8;font-size:11px;line-height:1.6}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+    #printAll{display:none}
+    @media(max-width:1220px){
+      .guide-layout{grid-template-columns:190px minmax(0,1fr) minmax(300px,.9fr);gap:12px}
+      .route-panel{padding-inline:10px}
+      .detail-panel{padding:23px 20px 18px}
+      .map-pin{min-width:82px}.pin-text{font-size:10px}
+    }
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr 220px;min-height:280px;padding:36px 0}
+      .hero-art{min-height:210px}.hero-orbit{width:190px;height:190px;left:18px;top:12px}.hero-art img{width:190px;height:190px;right:15px;top:18px}
+      .spark{width:29px;height:29px;font-size:15px}
+      .guide-layout{grid-template-columns:1fr 1fr}
+      .route-panel{grid-column:1/-1;min-height:auto;padding:12px 13px}
+      .route-title,.route-tip{display:none}
+      .route-list{flex-direction:row;overflow-x:auto;gap:7px;padding-bottom:2px}
+      .route-button{width:auto;flex:none;padding:9px 11px;border:1px solid #e4eaf3;background:#fff}
+      .route-button.active{border-color:#bdcffd}
+      .map-panel,.detail-panel{min-height:530px}
+    }
+    @media(max-width:700px){
+      .shell{width:min(100% - 28px,620px)}
+      .header-inner{min-height:64px}
+      .brand-mark{font-size:24px}.brand-name{font-size:12px}.brand{gap:11px}.brand-rule{height:19px}
+      .header-note{display:none}.print-button{padding:8px 10px;font-size:11px}
+      .hero{display:block;min-height:0;padding:37px 0 29px}
+      .hero h1{margin:14px 0 10px;font-size:clamp(35px,8.5vw,49px)}
+      .hero p{max-width:470px;font-size:14px}
+      .hero-art{position:absolute;right:-45px;top:2px;width:132px;height:132px;min-height:0;opacity:.27;pointer-events:none}
+      .hero-orbit{left:0;top:0;width:130px;height:130px}.hero-art img{right:0;top:0;width:130px;height:130px}.spark{display:none}
+      .explorer-head{display:block}.explorer-head h2{font-size:22px}
+      .mode-switch{display:flex;width:100%;margin-top:16px}.mode-switch button{flex:1;padding:10px 5px;font-size:13px}
+      .guide-layout{display:flex;flex-direction:column}
+      .map-panel{min-height:410px}.detail-panel{min-height:0;padding:23px 21px}
+      .detail-body{max-height:none;overflow:visible}.source-row{margin-top:14px}
+      .below{grid-template-columns:1fr;gap:10px}
+      .footer-inner{display:block}
+    }
+    @media(max-width:420px){
+      .map-panel{min-height:355px}.map-pin{min-width:68px;gap:4px}.pin-icon{width:38px;height:38px;border-radius:13px;font-size:17px}.pin-text{font-size:9px;padding:5px 6px}
+      .map-label,.map-count{font-size:9px;padding:7px}.map-top{left:11px;right:11px;top:11px}.map-foot{right:9px;bottom:9px;font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pin-icon{transition:none}}
+    @media print{
+      @page{size:A4;margin:16mm}
+      body{background:#fff;color:#192342}
+      .site-header,.hero,.explorer,.footer{display:none!important}
+      #printAll{display:block}
+      .print-title{border-bottom:2px solid #2455e8;padding-bottom:12px;margin-bottom:20px}
+      .print-title h1{margin:0;font-size:27px}.print-title p{margin:6px 0 0;color:#61708c;font-size:10px}
+      .print-group{break-before:page}
+      .print-group:first-of-type{break-before:auto}
+      .print-group h2{font-size:20px;color:#2455e8}
+      .print-card{break-inside:avoid;border-bottom:1px solid #dce4f2;padding:9px 0 13px}
+      .print-card h3{font-size:15px;margin:0 0 5px}
+      .print-card .detail-lead,.print-card p,.print-card li{font-size:10px;line-height:1.5}
+      .print-card h4{font-size:11px;margin:9px 0 4px}
+      .print-card a{color:#2455e8;font-size:9px}
+      .print-card .fact-grid{max-width:350px}.print-card .area-grid{display:none}
+      .print-card .note,.print-card .info-box{padding:7px 9px}
+      .print-card .borough-map{position:static;display:block;width:380px;max-width:100%;height:300px;margin:6px 0}
+      .print-card.district-print{break-inside:auto}
+      .print-neighborhood{break-inside:avoid;margin:9px 0;padding-top:7px;border-top:1px solid #dce4f2}
+      .print-card .neighborhood-profile{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#life/districts" aria-label="WELL 인턴 적응 지도 처음으로"><span class="brand-mark">N<span>o</span>ta AI</span><span class="brand-rule"></span><span class="brand-name">WELL INTERN GUIDE</span></a>
+      <div class="header-actions"><span class="header-note">BERLIN · UPDATED DEC 2026</span><button class="print-button" id="printButton" type="button" aria-label="전체 안내를 PDF로 저장하거나 인쇄">↓ 전체 안내 PDF</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">WELCOME TO BERLIN, WELCOME TO NOTA</div>
+        <h1 id="heroTitle">낯선 도시에서<br><em>첫 출근까지.</em></h1>
+        <p>집을 구하는 순간부터 팀과 일하는 방법까지. 궁금한 지점을 지도에서 눌러 하나씩 살펴보세요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><img src="./nosik_mascot_transparent.png" alt=""><span class="spark one">⌂</span><span class="spark two">✦</span><span class="spark three">↗</span></div>
+    </section>
+    <section class="explorer shell" aria-labelledby="explorerTitle">
+      <div class="explorer-head">
+        <div><h2 id="explorerTitle">나의 적응 지도</h2><p>왼쪽 경로 또는 지도 위 장소를 클릭해 보세요.</p></div>
+        <div class="mode-switch" role="tablist" aria-label="가이드 영역">
+          <button type="button" role="tab" id="tab-life" aria-controls="guideContent" aria-selected="true" data-mode="life">🏙️ 베를린 생활</button>
+          <button type="button" role="tab" id="tab-work" aria-controls="guideContent" aria-selected="false" data-mode="work">💼 노타에서 일하기</button>
+        </div>
+      </div>
+      <div class="guide-layout" id="guideContent">
+        <nav class="route-panel" aria-label="가이드 목차"><div class="route-title">EXPLORE THE ROUTE</div><div class="route-list" id="routeList"></div><div class="route-tip"><strong>👋 처음이라면</strong><p>동네 → 집 구하기 → 교통 순서로 살펴보면 베를린 생활의 큰 그림을 잡기 좋아요.</p></div></nav>
+        <div class="map-panel" aria-label="클릭 가능한 적응 지도"><div class="map-canvas" id="mapCanvas"></div><div class="map-top"><div class="map-label"><span class="live-dot"></span><span id="mapModeLabel">BERLIN LIFE MAP</span></div><div class="map-count" id="mapCount"></div></div><div class="map-foot" id="mapFoot">탐색용 개념도 · 실제 위치·축척과 무관</div></div>
+        <article class="detail-panel" id="detailPanel" aria-live="polite"></article>
+      </div>
+      <div class="below">
+        <div class="below-card"><span class="small">01 · ARRIVAL</span><h3>도착 전 빠른 체크</h3><p>거주지의 주소등록 가능 여부, 출퇴근 경로, 휴대폰의 eSIM 지원 여부를 먼저 확인하세요.</p></div>
+        <div class="below-card"><span class="small">02 · FIRST DAY</span><h3>첫날 질문해도 되는 것들</h3><p>계정 초대, 물품 신청, 복지 지급 시점처럼 사내 절차가 필요한 항목은 운영팀에 확인하세요.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>© Nota · WELL Intern Guide. 인터뷰 내용을 바탕으로 만든 초안입니다.</span><span>생활 정보 기준: 2026년 12월 · 가격 및 사내 정책은 시작 전 재확인</span></div></footer>
+  <div id="printAll" aria-hidden="true"></div>
+  <script src="./berlin_boroughs.js"></script>
+  <script>
+    const sources = {
+      crime:['베를린 경찰 범죄 아틀라스','https://www.berlin.de/polizei/service/kriminalitaetsatlas/'],
+      crimeHotspots:['베를린 경찰 지정 주의 지역','https://www.berlin.de/polizei/polizeimeldungen/fakten-hintergruende/artikel.1078268.php'],
+      berlinKiez:['베를린시 공식 Kiez 소개','https://www.berlin.de/en/districts/neighborhoods/'],
+      wg:['WG-Gesucht 베를린','https://www.wg-gesucht.de/en/flatshares/berlin'],
+      berlinReport:['베를린리포트 방·매매 게시판','https://www.berlinreport.com/bbs/board.php?bo_table=flohmarkt'],
+      wgPrice:['WG 방값 조사 2026/27','https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten'],
+      rent:['IBB 주택시장 보고서 2025','https://www.ibb.de/de/ueber-uns/presse/ibb-wohnungsmarktbericht-2025-stagnierende-angebotsmieten-moderate-bestandsmieten-und-ansehnliche-neubaubilanz.html'],
+      miet:['베를린 Mietspiegel 2026','https://www.berlin.de/sen/stadt/presse/pressemeldungen/pressemitteilung.1674998.php'],
+      fraud:['베를린 주거 사기 예방','https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/beauftragte/partizipationsbuero/aktuelles/selbst-bestimmt-wohnen_praxisbuch_wosu_stand-2025-01-21.pdf'],
+      registration:['베를린 주소등록 안내','https://service.berlin.de/dienstleistung/120686/'],
+      fraenk:['fraenk SIM/eSIM 안내','https://fraenk.de/aktivieren'],
+      ticket:['BVG Deutschlandticket','https://www.bvg.de/en/subscriptions-and-tickets/subscriptions/deutschland-ticket'],
+      ticket2027:['BVG 2027 요금 안내','https://www.bvg.de/en/deutschland-ticket/faq'],
+      n26Open:['N26 공식 개설 안내','https://support.n26.com/en-de/account-and-personal-details/opening-an-account/how-to-open-my-n26-account'],
+      n26Identity:['N26 본인 확인 안내','https://support.n26.com/en-de/account-and-personal-details/verifying-my-identity/how-to-prove-my-identity'],
+      n26Video:['N26 영상 인증 도움말','https://support.n26.com/en-de/account-and-personal-details/verifying-my-identity/why-isnt-my-video-verification-working'],
+      n26Iban:['N26 IBAN 확인 방법','https://support.n26.com/en-de/account-and-personal-details/personal-information-and-data/how-to-find-my-iban-or-account-number'],
+      n26Standard:['N26 Standard 계좌 안내','https://support.n26.com/de-de/mitgliedschaften-und-kontotypen/standardkonten/was-ist-ein-n26-standard-konto'],
+      n26Korean:['한국어 개설 경험담','https://www.ask-berlin.kr/n26-bank-registration/'],
+      edeka:['EDEKA 기프트카드 사용처','https://www.edeka.de/services/gutscheinkarte/'],
+      purchase:['노타 Purchase Request','https://app.notion.com/p/notaai/958a492c71714b04a617ca830ee7f561'],
+      slackNotice:['노타 Slack 자기소개 공지','https://nota-workspace.slack.com/archives/C01B1S3PFL2/p1766376060399529'],
+      slackProfile:['Slack 프로필 수정 방법','https://slack.com/help/articles/204092246-edit-your-profile'],
+      slackPhoto:['Slack 프로필 사진 등록','https://slack.com/intl/en-gb/help/articles/115005506003-Upload-a-profile-photo'],
+      timeoffStart:['TimeOff 신규 직원 안내','https://timeoff.management/help/articles/new-employee-guide'],
+      timeoffRequest:['TimeOff 휴가 신청 방법','https://timeoff.management/help/articles/how-to-request-leaves'],
+      signature:['노타 Signature / Disclaimer 안내','https://app.notion.com/p/notaai/Signature-Disclaimer-96949b20d9754350887ef997fe973714?source=copy_link'],
+      signatureTemplate:['노타 서명 템플릿','https://docs.google.com/document/d/1hxFUnrESDe3nxpiquzLhqvbSRzmRexL0ypdYpT2mh6c/edit?usp=sharing'],
+      gmailHelp:['Gmail 서명 만들기','https://support.google.com/mail/answer/8395?hl=ko'],
+      berlinBoundaries:['Geoportal Berlin 행정구역 경계','https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Berlin_Bezirksgrenzen/FeatureServer/0'],
+      officeMap:['회사 위치 보기','https://www.google.com/maps/search/?api=1&query=Bismarckstra%C3%9Fe%2010-12%2C%2010625%20Berlin'],
+      moinGermany:['모인 독일 송금 안내','https://www.themoin.com/send-money/germany/'],
+      tossRemit:['토스뱅크 해외송금 안내','https://www.tossbank.com/product-service/fx/cross-border-transfer'],
+      n26Swift:['N26 SWIFT 수취 수수료','https://support.n26.com/en-de/payments-transfers-and-withdrawals/transfers/does-n26-support-swift-transfers']
+    };
+    const areas = {
+      'Mitte':['Mitte','중심부에 위치하며 Wedding, Tiergarten, Mitte 등의 동네가 속합니다. 큰 구 안에서도 집 주변의 분위기와 이동 경로를 따로 확인하세요.'],
+      'Friedrichshain-Kreuzberg':['Friedrichshain-Kreuzberg','도심 동쪽과 남동쪽을 잇는 구입니다. Friedrichshain과 Kreuzberg가 속하며, 주소별 출퇴근 경로가 다릅니다.'],
+      'Pankow':['Pankow','북동쪽의 큰 구입니다. Prenzlauer Berg, Weißensee, Pankow 등이 속하므로 구 이름만으로 이동 시간을 판단하기 어렵습니다.'],
+      'Charlottenburg-Wilmersdorf':['Charlottenburg-Wilmersdorf','노타 사무실이 있는 서쪽 구입니다. 사무실은 Charlottenburg의 Bismarckstraße 10–12에 있습니다.'],
+      'Spandau':['Spandau','베를린 서쪽 끝의 구입니다. 집 후보를 볼 때 사무실까지의 실제 환승과 소요 시간을 확인하세요.'],
+      'Steglitz-Zehlendorf':['Steglitz-Zehlendorf','남서쪽의 넓은 구입니다. 같은 구라도 역과 집의 거리에 따라 통근 시간이 크게 달라집니다.'],
+      'Tempelhof-Schöneberg':['Tempelhof-Schöneberg','도심 남쪽에 걸친 구입니다. Schöneberg, Tempelhof 등 여러 동네를 포함합니다.'],
+      'Neukölln':['Neukölln','도심 남동쪽부터 외곽까지 이어지는 구입니다. 북쪽과 남쪽의 통근 경로를 각각 비교해 보세요.'],
+      'Treptow-Köpenick':['Treptow-Köpenick','동남쪽의 면적이 큰 구입니다. 호수와 숲이 많은 지역까지 포함하므로 역 접근성을 꼭 확인하세요.'],
+      'Marzahn-Hellersdorf':['Marzahn-Hellersdorf','동쪽 외곽의 구입니다. 집세와 함께 사무실까지의 철도 이동 시간을 비교하세요.'],
+      'Lichtenberg':['Lichtenberg','동쪽의 구입니다. S-Bahn이나 U-Bahn 역과 집 사이 거리까지 함께 살펴보세요.'],
+      'Reinickendorf':['Reinickendorf','북서쪽의 구입니다. 회사가 있는 Charlottenburg까지의 환승 횟수를 확인해 보세요.']
+    };
+    // 동네(Ortsteil)는 지도에 표시된 12개 행정구역(Bezirk)보다 작은 단위입니다.
+    // 월세 수준은 사용자 제공 비교표의 정성적 분류이며 공식 통계나 실제 매물 호가가 아닙니다.
+    const rentLevels = {
+      Mitte:'매우 높음', 'Prenzlauer Berg':'높음', Friedrichshain:'매우 높음', Kreuzberg:'높음',
+      Neukölln:'중간', Schöneberg:'중상', Charlottenburg:'높음', Moabit:'중간',
+      Wedding:'중하', Wilmersdorf:'중상~높음', 'Alt-Treptow':'중간~중상', Lichtenberg:'중하'
+    };
+    const neighborhoodProfiles = {
+      'Mitte':[
+        {id:'Mitte',name:'미테 (Mitte)',mood:'도심 생활과 접근성을 중시할 때.',pros:'오피스·쇼핑·식당·문화시설과 대중교통이 가깝습니다.',cons:'월세 부담과 관광객이 많고, 일부 거리는 주거지의 아늑함이 덜합니다.',kiez:'Rosenthaler Platz · Nordbahnhof · Arkonaplatz',transit:'U2 · U5 · U6 · U8 · S-Bahn · 트램',tip:'Alexanderplatz 바로 주변보다 북쪽 주거 골목을 살펴보세요. 예산이 충분하고 이동 시간을 줄이고 싶다면 어울립니다.'},
+        {id:'Moabit',name:'모아비트 (Moabit)',mood:'중심부 접근성과 실용적인 생활의 균형.',pros:'Mitte·Hauptbahnhof 접근성이 좋고 슈프레강 산책로가 있습니다.',cons:'대로변 교통량과 상권·교통 편차를 주소별로 확인해야 합니다.',kiez:'Stephankiez · Westfälisches Viertel · 슈프레강 주변',transit:'U9 · M10 · Ringbahn(일부 역)',tip:'중심부에서 월세 부담을 줄이고 싶다면 후보로 살펴보세요.'},
+        {id:'Wedding',name:'베딩 (Wedding)',mood:'예산을 아끼며 다문화적인 생활을 즐길 때.',pros:'상대적으로 낮은 월세, 다양한 음식점과 공원, 도심 접근성이 장점입니다.',cons:'건물 관리 상태와 거리 환경의 차이가 큽니다.',kiez:'Sprengelkiez · Afrikanisches Viertel · Schillerpark 주변',transit:'U6 · U8 · U9 · Ringbahn',tip:'Leopoldplatz 인근과 조용한 주택가의 분위기가 다릅니다. 역 이름보다 매물 주변을 직접 확인하세요.'}
+      ],
+      'Pankow':[
+        {id:'Prenzlauer Berg',name:'프렌츠라우어 베르크 (Prenzlauer Berg)',mood:'베를린의 구옥과 차분한 주거 분위기를 함께 원할 때.',pros:'예쁜 구옥, 카페·브런치 식당, 공원과 유기농 마트가 많습니다.',cons:'월세가 높고 매물 경쟁이 치열합니다.',kiez:'Kollwitzkiez · Helmholtzkiez · Winsviertel · Bötzowviertel',transit:'U2 · M10 · M1 · Ringbahn',tip:'영어로 생활하기에도 비교적 편리한 편입니다.'}
+      ],
+      'Friedrichshain-Kreuzberg':[
+        {id:'Friedrichshain',name:'프리드리히스하인 (Friedrichshain)',mood:'젊고 국제적인 커뮤니티와 활발한 밤문화를 즐길 때.',pros:'카페·식당·바·클럽이 많습니다.',cons:'주말 야간 소음과 높아진 월세를 고려해야 합니다.',kiez:'Samariterviertel · Boxhagener Platz 북쪽 · Volkspark Friedrichshain 인근',transit:'U5(서쪽) · Ostkreuz · Warschauer Straße · Ringbahn',tip:'Simon-Dach-Straße나 Warschauer Straße 바로 주변은 소음에 민감하다면 신중하게 살펴보세요.'},
+        {id:'Kreuzberg',name:'크로이츠베르크 (Kreuzberg)',mood:'자유로운 분위기와 다양한 문화·음식을 원할 때.',pros:'다국적 식당, 카페, 예술문화와 운하 산책로가 있습니다.',cons:'골목별 주거 환경 차이와 일부 상권의 야간 소음이 큽니다.',kiez:'Bergmannkiez · Graefekiez · Viktoriapark 주변',transit:'U1 · U3 · U6 · U7 · U8',tip:'남쪽의 Bergmannkiez와 Graefekiez는 활기와 주거 환경의 균형이 좋습니다. Kottbusser Tor·Görlitzer Bahnhof 인근은 늦은 시간에도 방문해 보세요.',safety:'집을 구할 때는 치안을 확인하세요. 경찰이 주의 지역으로 지정한 Görlitzer Park/Wrangelkiez와 Kottbusser Tor 인근은 특히 매물 주변과 밤 귀가 동선을 살펴보세요.'}
+      ],
+      'Neukölln':[
+        {id:'Neukölln',name:'노이쾰른 (Neukölln)',mood:'개성 있는 상권과 상대적인 가성비를 원할 때.',pros:'다양한 음식점·카페·바와 Tempelhofer Feld 접근성이 장점입니다.',cons:'청결도·소음·거리 분위기가 위치마다 크게 달라집니다.',kiez:'Schillerkiez · Rixdorf · Reuterkiez',transit:'U7 · U8 · Ringbahn',tip:'Reuterkiez는 활기차고 Rixdorf는 비교적 차분합니다. Hermannplatz·Sonnenallee 대로변의 교통량과 소음을 확인하세요.',safety:'집을 구할 때는 치안을 확인하세요. 경찰이 주의 지역으로 지정한 Hermannplatz/Donaukiez와 Hermannstraße/Bahnhof Neukölln 인근은 특히 매물 주변과 밤 귀가 동선을 살펴보세요.'}
+      ],
+      'Tempelhof-Schöneberg':[
+        {id:'Schöneberg',name:'쇠네베르크 (Schöneberg)',mood:'생활 인프라와 교통의 균형이 좋은 주거지.',pros:'식당·마트·공원·교통이 고르게 갖춰져 있습니다.',cons:'동부의 트렌디한 상권까지는 이동이 필요합니다.',kiez:'Akazienkiez · Bayerisches Viertel · Crellekiez · Viktoria-Luise-Platz',transit:'U1 · U2 · U3 · U4 · U7 · S-Bahn',tip:'특별히 원하는 생활 방식이 정해지지 않은 직장인에게 먼저 살펴볼 만한 지역입니다.'}
+      ],
+      'Charlottenburg-Wilmersdorf':[
+        {id:'Charlottenburg',name:'샤를로텐부르크 (Charlottenburg)',mood:'정돈된 서베를린의 도시 생활을 원할 때.',pros:'쇼핑·식당·고전적인 건축물과 아시아 식료품점·식당이 많습니다. 노타 사무실도 이곳에 있습니다.',cons:'인기 주거지의 월세가 높고 동쪽으로 이동할 때 시간이 더 걸릴 수 있습니다.',kiez:'Savignyplatz · Karl-August-Platz · Stuttgarter Platz',transit:'U2 · U7 · S-Bahn',tip:'한식·아시아 음식 접근성을 중시한다면 살펴보세요. 번화가와 조용한 골목이 함께 있습니다.'},
+        {id:'Wilmersdorf',name:'빌머스도르프 (Wilmersdorf)',mood:'집에서는 조용히 쉬는 장기 거주에 어울립니다.',pros:'안정적인 주거 분위기, 녹지와 생활 편의시설이 있습니다.',cons:'밤에 즐길 거리는 상대적으로 적습니다.',kiez:'Ludwigkirchplatz · Rüdesheimer Platz · Volkspark Wilmersdorf 주변',transit:'U3 · U7 · U9 · Ringbahn',tip:'번화가는 필요할 때 방문하고 조용한 집을 선호한다면 후보로 보세요.'}
+      ],
+      'Treptow-Köpenick':[
+        {id:'Alt-Treptow',name:'알트 트렙토 (Alt-Treptow)',mood:'자연과 도심 접근성을 함께 원할 때.',pros:'Treptower Park·슈프레강에서 산책·운동하기 좋고 Kreuzberg도 가깝습니다.',cons:'지하철 접근성이 떨어지는 구역이 있고 상권이 작습니다.',kiez:'Kungerkiez · Treptower Park 주변',transit:'S-Bahn · Ringbahn · 버스',tip:'재택근무가 잦거나 러닝·자전거·산책을 즐긴다면 살펴보세요.'}
+      ],
+      'Lichtenberg':[
+        {id:'Lichtenberg',name:'리히텐베르크 (Lichtenberg)',mood:'집의 크기와 실용성을 우선할 때.',pros:'상대적으로 합리적인 월세로 넓은 집을 찾기 유리합니다.',cons:'중심부 문화생활·카페를 즐기려면 이동해야 할 수 있습니다.',kiez:'Weitlingkiez · Friedrichshain과 가까운 경계 지역',transit:'U5 · S-Bahn · 트램',tip:'매일 도심에 갈 필요가 없다면 중심부보다 좋은 주거 조건을 찾을 수 있습니다.'}
+      ],
+      'Steglitz-Zehlendorf':[
+        {id:'Zehlendorf',name:'첼렌도르프 (Zehlendorf)',mood:'숲·호수와 조용한 주택가를 중시할 때.',pros:'차분한 자연환경이 장기 거주에 어울립니다.',cons:'노타 사무실까지 이동 거리와 늦은 시간 교통편을 확인해야 합니다.',kiez:'역과 집 사이 거리를 우선 확인',transit:'S-Bahn · 버스',tip:'이 지역은 첨부한 월세 수준 비교표의 대상에 포함되지 않습니다.'}
+      ]
+    };
+    function profilesHtml(area){
+      return (neighborhoodProfiles[area]||[]).map(p=>'<section class="neighborhood-profile"><h4>'+p.name+(rentLevels[p.id]?'<span class="rent-level">월세 '+rentLevels[p.id]+'</span>':'')+'</h4><p><strong>분위기 · </strong>'+p.mood+'</p><p><strong>장점 · </strong>'+p.pros+'</p><p><strong>단점 · </strong>'+p.cons+'</p><p><strong>추천 생활권 · </strong>'+p.kiez+'</p><p><strong>주요 교통 · </strong>'+p.transit+'</p><p>'+p.tip+'</p>'+(p.safety?'<p><strong>치안 · </strong>'+p.safety+'</p>':'')+'</section>').join('');
+    }
+    function rentTableHtml(){
+      const names=Object.values(neighborhoodProfiles).flat().reduce((acc,p)=>(acc[p.id]=p.name,acc),{});
+      return '<h4>동네별 월세 수준</h4><table class="rent-table"><thead><tr><th scope="col">지역</th><th scope="col">월세 수준</th></tr></thead><tbody>'+Object.entries(rentLevels).map(([id,level])=>'<tr><td>'+names[id]+'</td><td>'+level+'</td></tr>').join('')+'</tbody></table><p class="note">위 등급은 제공된 비교표를 바탕으로 한 상대적·정성적 평가입니다. 공식 평균 월세나 실제 매물 가격이 아니며, 면적·계약 형태·건물 상태와 위치에 따라 달라집니다.</p>';
+    }
+    const guide = {
+      life:[
+        {id:'districts',icon:'📍',label:'베를린 동네',x:47,y:26,title:'베를린 12개 구역 보기',lead:'지도에서 행정구역을 눌러 위치를 살펴보고 회사까지의 동선을 비교하세요.',body:'<div class="info-box"><strong>🏢 Nota 사무실</strong><p>Bismarckstraße 10–12, 10625 Berlin · Charlottenburg-Wilmersdorf. <a href="https://www.google.com/maps/search/?api=1&query=Bismarckstra%C3%9Fe%2010-12%2C%2010625%20Berlin" target="_blank" rel="noopener noreferrer">지도에서 주소 열기 ↗</a></p></div><h4>지도 또는 구역 이름 클릭</h4><p>지도는 12개 행정구역을 보여줍니다. 크로이츠베르크·프리드리히스하인·베딩 같은 동네는 해당 구역을 선택하면 볼 수 있습니다.</p><div class="area-grid" id="areaGrid"></div><div class="info-box" id="areaInfo"></div><h4>집 위치를 고를 때</h4><p>출퇴근 시간, 월세, 역에서 집까지의 낮·밤 동선을 함께 비교하세요. 같은 구 안에서도 거리별 차이가 큽니다.</p><p class="note">동네 설명은 베를린시의 Kiez 소개와 제공된 생활환경 평가를 참고한 정성적 안내입니다. 치안은 구 전체 등급으로 단정하기 어렵습니다. 베를린 경찰의 범죄 아틀라스에서 더 작은 생활권별 수치를 확인하세요.</p>',source:['berlinBoundaries','berlinKiez','officeMap','crime','crimeHotspots']},
+        {id:'housing',icon:'🏠',label:'집 구하기',x:21,y:58,title:'방은 어디서 찾을까?',lead:'WG(쉐어하우스) 방부터 살펴보고, 실제 계약 조건을 확인하세요.',body:'<h4>먼저 둘러볼 곳</h4><ul><li><a href="https://www.wg-gesucht.de/en/flatshares/berlin" target="_blank" rel="noopener noreferrer">WG-Gesucht</a>: 독일에서 널리 쓰는 WG·서브렛 검색 플랫폼</li><li><a href="https://www.berlinreport.com/bbs/board.php?bo_table=flohmarkt" target="_blank" rel="noopener noreferrer">베를린리포트</a>: 한인 커뮤니티의 방·매매 게시판에서 방·서브렛 매물 확인</li><li>페이스북의 독일 유학생·베를린 한국인 주거 커뮤니티: 단기 양도 글을 찾을 때 참고</li></ul><h4>연락 전에 확인</h4><ol><li>주소등록(Anmeldung) 가능 여부와 집주인의 입주 확인서(Wohnungsgeberbestätigung) 제공 여부. 6개월 이하 단기 계약·서브렛에서는 Anmeldung 가능한 매물을 찾기 어려울 수 있으므로 계약 전 확인</li><li>Warmmiete(관리비 포함 월세)와 보증금 규모</li><li>계약 기간·가구 포함 여부·출퇴근 시간</li></ol><p>입국 시 주소등록을 반드시 해야 한다는 안내를 받더라도, 해외에 거주하면서 베를린에 최대 3개월 머무는 경우에는 등록 의무가 없습니다. WELL 프로그램으로 약 3개월 체류할 예정이라면 실제 체류 기간을 확인하고 <a href="#life/registration">주소등록 안내</a>의 예외 기준을 살펴보세요.</p><p class="note">집을 확인하고 계약을 검토하기 전 선입금 요구는 경계하세요. 소유자·전대 권한도 확인하는 편이 좋습니다.</p>',source:['wg','berlinReport','registration','fraud']},
+        {id:'rent',icon:'€',label:'월세 감 잡기',x:43,y:74,title:'월세는 어느 정도?',lead:'WG 방값과 일반 아파트의 ㎡당 월세는 서로 다른 지표입니다.',body:'<div class="fact-grid"><div class="fact"><strong>약 €650/월</strong><span>베를린 WG 방 중간값<br>2026/27 겨울학기</span></div><div class="fact"><strong>€15.78/㎡</strong><span>새 임대 공고의 중간 순수 월세<br>2025년</span></div></div><p>예를 들어 35㎡ 아파트의 공고 월세를 단순 계산하면 약 €552의 <strong>기본 월세</strong>입니다. 관리비·난방비·전기료는 별도로 확인해야 합니다.</p><p class="note">Mietspiegel 2026의 €7.71/㎡는 기존 임대 계약을 포함한 비교 임대료의 중간값입니다. 새 공고 가격과 직접 비교하지 마세요.</p>'+rentTableHtml(),source:['wgPrice','rent','miet']},
+        {id:'mobile',icon:'📱',label:'휴대폰 개통',x:77,y:27,title:'독일 번호 준비하기',lead:'eSIM 지원 휴대폰이라면 도착 후 온라인 개통을 검토할 수 있어요.',body:'<h4>선택지</h4><ul><li><strong>fraenk:</strong> 앱에서 eSIM 또는 실물 SIM을 선택할 수 있습니다. eSIM은 기기 호환 여부를 먼저 확인하세요.</li><li><strong>실물 선불 SIM:</strong> 현지 판매점에서 구매하는 방법도 있습니다. 개통·본인 확인 방식은 판매처별로 확인하세요.</li></ul><div class="info-box"><strong>도착 전 2분 체크</strong><p>휴대폰이 eSIM을 지원하는지, 기존 한국 번호의 문자 수신이 필요한지, 독일 번호가 필요한 업무가 있는지 확인하세요.</p></div><p class="note">통신 요금과 데이터 제공량은 자주 바뀌므로 신청 화면에서 최종 확인하세요.</p>',source:['fraenk']},
+        {id:'banking',icon:'🏦',label:'N26 계좌 개설',x:22,y:32,title:'N26 계좌 만들기',lead:'교통비 환급에 사용할 독일 계좌가 필요하다면 N26 앱에서 개설할 수 있습니다.',body:'<div class="info-box"><strong>시작 전 준비</strong><p>만 18세 이상, N26 지원 국가의 실제 거주자, 호환 스마트폰, 이메일·전화번호, 유효한 실물 신분증이 필요합니다. 주소 증빙이나 체류허가증은 요청받을 수 있어 함께 준비하면 좋습니다.</p></div><h4>앱에서 따라가기</h4><ol><li><strong>N26 공식 앱 설치:</strong> 개인 계좌(Personal)를 선택하고 이름·생년월일·거주 주소·연락처를 실제 정보대로 입력합니다.</li><li><strong>요금제 확인:</strong> 월 이용료가 없는 Standard를 선택할 수 있습니다. 유료 플랜이나 실물 카드가 필요한지 신청 화면에서 확인하세요.</li><li><strong>휴대폰 연결과 본인 확인:</strong> 앱이 안내하는 방법으로 진행합니다. 가능한 신분증과 사진/영상 인증 방식은 국적·거주국에 따라 달라 앱에 표시된 목록이 기준입니다.</li><li><strong>영상통화가 뜨면:</strong> 밝고 조용한 곳에서 실물 여권을 준비하고 상담원 지시에 따라 얼굴과 서류를 보여주세요. 필요하면 체류허가증도 준비하세요. 영어·독일어 등 지원 언어를 선택할 수 있습니다.</li><li><strong>계좌 활성화 후:</strong> 앱의 Account details(계좌 정보)에서 IBAN을 확인합니다. 운영팀에는 환급에 필요한 계좌 명의와 IBAN을 전달하고, BIC는 요청받으면 함께 보냅니다.</li></ol><p class="note">한국에서 미리 만든 사례가 있어도 N26의 현재 공식 요건은 지원 국가 거주입니다. 신분증 허용 여부·추가 주소 증빙 요청은 앱의 개인별 안내를 따르세요. 비밀번호·PIN·카드번호는 환급 신청에 필요하지 않습니다.</p>',source:['n26Open','n26Identity','n26Video','n26Iban','n26Standard','n26Korean']},
+        {id:'remittance',icon:'💱',label:'환전·송금',x:78,y:48,title:'한국 돈을 N26로 보내기',lead:'모인과 토스뱅크 해외송금을 비교해 보세요.',body:'<p><a href="https://www.themoin.com/send-money/germany/" target="_blank" rel="noopener noreferrer">모인</a>과 <a href="https://www.tossbank.com/product-service/fx/cross-border-transfer" target="_blank" rel="noopener noreferrer">토스뱅크 해외송금</a>에서 독일 N26 계좌로 보내는 방법을 살펴보세요.</p><p class="note">같은 원화 금액을 입력하고 N26에 최종 입금될 유로 금액을 비교해 선택하세요. 수수료와 환율은 신청 전에 다시 확인하세요.</p>',source:['moinGermany','tossRemit']},
+        {id:'registration',icon:'📝',label:'주소등록',x:79,y:68,title:'집을 구한 뒤 주소등록',lead:'베를린에서 거주지를 정했다면 Anmeldung 필요 여부와 예약 방법을 확인하세요.',body:'<h4>등록이 필요한 경우의 기본 흐름</h4><ol><li>계약할 집에서 주소등록이 가능한지 확인</li><li>집주인의 Wohnungsgeberbestätigung(입주 확인서) 준비</li><li>베를린 Bürgeramt 예약 및 구비 서류 확인</li></ol><div class="info-box"><strong>원칙: 입주 후 14일 · 단기 체류 예외 확인</strong><p>베를린시 안내에 따르면 새 거주지의 주소등록은 원칙적으로 입주 후 14일 이내입니다. 다만 해외에 거주하면서 베를린에 최대 3개월 머무는 사람은 등록하지 않아도 됩니다. 이미 독일에 주소등록이 된 사람은 베를린 체류가 최대 6개월이면 등록하지 않아도 됩니다.</p><p>따라서 WELL 프로그램으로 약 3개월 지내더라도 실제 베를린 체류가 3개월을 넘지 않고 해외 거주자에 해당한다면, Anmeldung 없이 지내는 것 자체가 등록 의무 위반은 아닙니다. 6개월 이하 계약이라는 이유만으로 모두 면제되는 것은 아니며, 체류를 연장하거나 주소 증명이 필요한 별도 절차가 있으면 미리 확인하세요.</p></div>',source:['registration']},
+        {id:'transport',icon:'🚇',label:'교통과 이동',x:57,y:49,title:'베를린 밖까지 이동하기',lead:'Deutschlandticket으로 독일 전역의 대중교통과 지역 열차를 이용할 수 있습니다.',body:'<div class="fact-grid"><div class="fact"><strong>€63/월</strong><span>2026년 12월 기준 일반 요금</span></div><div class="fact"><strong>전국 지역교통</strong><span>버스 · 트램 · U/S-Bahn · RE/RB</span></div></div><p>정기권이며 2등석 지역 열차까지 유효합니다. <strong>ICE·IC·EC 등 장거리 열차에는 일반적으로 사용할 수 없습니다.</strong></p><p>2027년 1월부터 일반 요금은 €66.80/월로 안내되어 있습니다.</p><div class="info-box"><strong>노타 교통비 환급</strong><p>티켓 구매 후 인보이스를 운영팀에 제출하고 독일 계좌 정보를 전달하면 환급받는 방식입니다. 아직 계좌가 없다면 <a href="#life/banking">N26 개설 안내</a>를 보세요.</p></div><p class="note">자전거·동반자 이용은 별도 규칙이나 티켓이 필요할 수 있습니다. 인보이스 제출 채널과 환급 시점은 운영팀에 확인하세요.</p>',source:['ticket','ticket2027']}
+      ],
+      work:[
+        {id:'benefits',icon:'🎁',label:'인턴 복지',x:31,y:25,title:'받을 수 있는 혜택',lead:'인터뷰에서 확인된 복지를 한곳에 모았습니다.',body:'<div class="fact-grid"><div class="fact"><strong>€100</strong><span>1개월 근무 시 EDEKA 기프트카드</span></div><div class="fact"><strong>교통비 환급</strong><span>Deutschlandticket 인보이스 제출</span></div></div><h4>EDEKA 카드</h4><p>독일 슈퍼마켓 EDEKA의 모든 매장에서 사용할 수 있는 기프트카드입니다.</p><h4>Deutschlandticket 환급 순서</h4><ol><li>티켓을 구매하고 인보이스를 준비합니다.</li><li>인보이스를 운영팀에 제출합니다.</li><li>환급받을 독일 계좌 정보를 운영팀에 전달합니다.</li></ol><p>독일 계좌가 아직 없다면 <a href="#life/banking">N26 개설 안내</a>를 참고하세요.</p><p class="note">EDEKA 카드 지급일, 인보이스 제출 채널, 교통비 환급 시점은 운영팀에 확인하세요.</p>',source:['edeka','ticket']},
+        {id:'communication',icon:'💬',label:'팀 소통',x:71,y:27,title:'업무 소통은 Slack',lead:'일상적인 질문과 진행 상황 공유는 보통 Slack에서 시작합니다.',body:'<h4>첫날 확인할 것</h4><ol><li>초대받은 워크스페이스에 로그인</li><li>소속 팀 채널과 공지 채널 확인</li><li>질문할 때 맥락·시도한 내용·막힌 지점을 함께 적기</li></ol><div class="info-box"><strong>문서가 흩어져 있다면</strong><p>Notion 링크의 최신 버전과 담당자를 확인한 뒤, 자주 쓰는 페이지를 북마크해 두세요.</p></div><p class="note">실제 채널명과 응답 시간 규칙은 팀마다 다를 수 있어 팀 리드에게 확인하세요.</p>',source:[]},
+        {id:'slackprofile',icon:'👋',label:'Slack 프로필',x:51,y:27,title:'Slack에서 나를 소개하기',lead:'팀원이 나를 알아보기 쉽도록 자기소개와 프로필 사진을 등록하세요.',body:'<h4>프로필 작성 순서</h4><ol><li><a href="https://nota-workspace.slack.com/archives/C01B1S3PFL2/p1766376060399529" target="_blank" rel="noopener noreferrer">노타 자기소개 공지</a>를 열어 요구하는 형식을 확인합니다.</li><li>Slack 왼쪽의 내 프로필 사진 → <strong>프로필</strong> → <strong>편집</strong>을 엽니다.</li><li>공지 형식에 맞춰 자기소개와 팀·직무 등 해당 프로필 항목을 작성합니다.</li><li><strong>프로필 사진 업로드</strong>를 눌러 얼굴을 알아볼 수 있는 사진을 등록하고 변경사항을 저장합니다.</li></ol><p class="note">공지 본문은 로그인 제한으로 직접 확인하지 못했습니다. 자기소개 필수 항목과 문구는 링크된 공지를 기준으로 입력하세요.</p>',source:['slackNotice','slackProfile','slackPhoto']},
+        {id:'accounts',icon:'🔐',label:'계정과 접근',x:49,y:51,title:'어떤 계정이 필요할까?',lead:'업무에 필요한 서비스는 역할에 따라 다르므로 첫날 발급 목록을 확인하세요.',body:'<h4>확인 순서</h4><ol><li>회사 이메일·Slack·Notion 초대 여부 확인</li><li>프로젝트별 개발/디자인/연구 도구 접근 권한 확인</li><li>로그인이 되지 않거나 권한이 없으면 운영팀 또는 담당자에게 요청</li></ol><div class="info-box"><strong>운영팀에 이렇게 물어보세요</strong><p>“제가 사용할 계정 목록, 신청 링크, 승인 담당자, 2단계 인증 방법을 알려주실 수 있을까요?”</p></div><p class="note">특정 신청 링크·계정 목록은 제공된 인터뷰에 없으므로 게시 전 내부 정보로 채워야 합니다.</p>',source:[]},
+        {id:'equipment',icon:'🛒',label:'소모품 신청',x:75,y:70,title:'소모품 구매 신청하기',lead:'필요한 물품은 노타 Purchase Request 페이지에 등록하고 담당자에게 알려주세요.',body:'<h4>신청 순서</h4><ol><li><a href="https://app.notion.com/p/notaai/958a492c71714b04a617ca830ee7f561" target="_blank" rel="noopener noreferrer">Purchase Request</a>에서 새 항목을 만듭니다.</li><li>소모품이라면 <strong>Category = Consumables</strong>를 선택합니다.</li><li><strong>Item, Quantity, Department, Request by, Purchase Link</strong>를 채웁니다. 구매 링크는 해당 제품을 확인할 수 있는 페이지로 넣습니다.</li><li>등록 후 페이지 안내에 따라 <strong>Takhyung 님에게 알립니다.</strong></li></ol><div class="info-box"><strong>한국에서 가져오기 전</strong><p>노트북, 모니터, 어댑터, 키보드 등 지원·대여 가능한 항목은 운영팀에 먼저 확인하세요.</p></div><p class="note">구매 승인 여부와 제공 가능한 물품 목록은 운영팀에 확인하세요. 구매 페이지의 담당자가 바뀌면 최신 페이지 안내를 따릅니다.</p>',source:['purchase']},
+        {id:'timeoff',icon:'🗓️',label:'휴가 신청',x:19,y:48,title:'TimeOff.Management 사용법',lead:'휴가 잔여일을 확인하고 날짜를 신청한 뒤 승인 상태까지 확인하세요.',body:'<h4>처음 로그인</h4><p>운영팀의 초대 메일이나 안내받은 로그인 방식으로 <a href="https://app.timeoff.management" target="_blank" rel="noopener noreferrer">TimeOff.Management</a>에 접속합니다. 계정이 보이지 않으면 운영팀에 문의하세요.</p><h4>휴가 신청 순서</h4><ol><li><strong>My Calendar</strong>에서 잔여일과 팀 일정을 확인합니다.</li><li><strong>New Absence</strong> 또는 달력 날짜를 클릭합니다.</li><li>휴가 유형, 시작·종료일, 종일/반일 여부를 선택합니다.</li><li>필요한 설명을 적고 신청을 제출합니다.</li><li>달력에서 상태가 <strong>Pending</strong>인지 <strong>Approved</strong>인지 확인합니다. Pending은 아직 승인 전입니다.</li></ol><p class="note">사용 가능한 휴가 유형·반일 신청·승인 절차는 노타 계정 설정에 따라 다를 수 있습니다. 잔여일이나 유형이 예상과 다르면 운영팀에 확인하세요.</p>',source:['timeoffStart','timeoffRequest']},
+        {id:'signature',icon:'✉️',label:'Gmail 서명',x:51,y:78,title:'Gmail 서명·Disclaimer 설정',lead:'노타의 이메일 서명과 경고문을 회사 Gmail에 설정하세요.',body:'<h4>설정 순서</h4><ol><li>회사 Gmail에서 오른쪽 위 <strong>설정 → 모든 설정 보기</strong>를 엽니다.</li><li><strong>서명 → 새로 만들기</strong>를 누릅니다.</li><li><a href="https://app.notion.com/p/notaai/Signature-Disclaimer-96949b20d9754350887ef997fe973714?source=copy_link" target="_blank" rel="noopener noreferrer">노타 설정 안내</a>의 <a href="https://docs.google.com/document/d/1hxFUnrESDe3nxpiquzLhqvbSRzmRexL0ypdYpT2mh6c/edit?usp=sharing" target="_blank" rel="noopener noreferrer">서명 템플릿</a>을 복사해 붙여넣습니다.</li><li>본인의 성명·팀·직무·연락처로 수정합니다. <strong>인턴은 직무명 뒤에 (Intern)</strong>을 적습니다.</li><li>새 메일과 답장/전달 메일의 기본 서명을 노타 서명으로 선택하고, 페이지 아래의 <strong>변경사항 저장</strong>을 누릅니다.</li><li>받았던 안내 메일에 한 번 회신해 서명이 올바르게 보이는지 확인받습니다.</li></ol><p class="note">실제 보낸 사람의 서명을 예시로 보되, 개인 정보는 자신의 것으로 바꾸세요. 이 가이드는 설정과 확인 절차를 안내하며 메일을 대신 발송하지 않습니다.</p>',source:['signature','signatureTemplate','gmailHelp']},
+        {id:'firstweek',icon:'✓',label:'첫 주 동선',x:27,y:73,title:'첫 주의 간단한 순서',lead:'생활 준비와 업무 적응을 한 번에 챙기는 경로입니다.',body:'<ol><li><strong>도착 전:</strong> 임시 숙소·출퇴근 경로·eSIM 호환 확인</li><li><strong>도착 후:</strong> 집 조건과 주소등록 가능 여부 확인</li><li><strong>첫 출근:</strong> 팀·운영팀을 통해 계정과 물품 확인</li><li><strong>첫 주:</strong> Slack 자기소개·사진 등록, Gmail 서명 설정, TimeOff 로그인</li><li><strong>필요할 때:</strong> Purchase Request로 소모품 신청</li><li><strong>티켓 구매 후:</strong> 인보이스와 독일 계좌 정보를 운영팀에 제출</li><li><strong>1개월 무렵:</strong> EDEKA 카드 지급 여부 확인</li></ol><p class="note">이 순서는 가이드용 제안이며 실제 회사 운영 일정은 운영팀 안내를 따르세요.</p>',source:[]}
+      ]
+    };
+    const lifeScene = '<div class="map-grid"></div><svg class="map-scene" viewBox="0 0 600 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="580" fill="#eaf3f8"/><path d="M-20 89C90 52 146 116 227 91S390 30 627 70M-20 236C91 177 146 256 238 213S419 150 627 183M-20 390C82 349 161 415 250 368S431 293 627 344M-20 513C88 458 185 523 282 469S447 434 627 482" fill="none" stroke="#fff" stroke-width="23" opacity=".9"/><path d="M84-20C113 100 85 169 122 267S153 462 117 600M254-20C269 117 211 209 274 291S288 493 264 600M426-20C401 91 436 167 396 270S431 465 408 600M541-20C506 118 564 175 510 299S556 468 517 600" fill="none" stroke="#fff" stroke-width="17" opacity=".8"/><path d="M-30 139C115 168 183 94 271 143S397 198 624 109M-24 448C108 396 189 458 299 415S481 380 620 422" fill="none" stroke="#c7ddea" stroke-width="4"/><path d="M323-24C352 66 302 143 333 209S422 299 397 380S371 496 442 608" fill="none" stroke="#acdcec" stroke-width="33" opacity=".8"/><path d="M325-24C354 66 304 143 335 209S424 299 399 380S373 496 444 608" fill="none" stroke="#d3f1f8" stroke-width="21"/><path d="M28 119l56-21 45 34-25 43-65 4zM453 29l63 11 19 53-51 26-43-36zM450 453l66-20 51 35-27 56-75-7z" fill="#d9ecd9" opacity=".9"/><ellipse cx="288" cy="295" rx="178" ry="153" fill="none" stroke="#c5d5e7" stroke-width="5" stroke-dasharray="9 9"/><text x="52" y="212" fill="#9bb0c2" font-size="12" font-weight="700">WEST</text><text x="484" y="236" fill="#9bb0c2" font-size="12" font-weight="700">EAST</text><text x="175" y="108" fill="#a2b3c5" font-size="12" font-weight="700">BERLIN</text></svg>';
+    const workScene = '<div class="map-grid"></div><svg class="map-scene" viewBox="0 0 600 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="580" fill="#eaf3f8"/><path d="M38 81h524v419H38z" fill="#f7fbff" stroke="#d4e4ef" stroke-width="8" stroke-dasharray="14 8"/><path d="M70 291h460M301 110v362" stroke="#deebf3" stroke-width="13"/><path d="M75 132h142v100H75zM378 128h145v102H378zM73 362h144v91H73zM380 357h143v96H380z" fill="#e8f0f8" stroke="#d3e2ef" stroke-width="3"/><path d="M100 154h92M100 174h65M400 154h92M400 174h65M100 382h92M100 402h65M403 382h92M403 402h65" stroke="#c6d9e8" stroke-width="7" stroke-linecap="round"/><circle cx="300" cy="292" r="95" fill="#d7e8ff" opacity=".65"/><circle cx="300" cy="292" r="63" fill="#c6dcff" opacity=".72"/><path d="M300 122v345M126 292h346" stroke="#9dbbf1" stroke-width="3" stroke-dasharray="8 10"/><text x="65" y="67" fill="#92a9bd" font-size="13" font-weight="800">NOTA · FIRST WEEK MAP</text></svg>';
+    const boroughColors=['#dce8f8','#e5ecfb','#d5e7ee','#dce9df','#e3edf6','#d8e6e9','#e9e9f8','#e3f0e5','#dce9f3','#e9e7f6','#e1e9fa','#d6e8ed'];
+    const boroughLabels={
+      'Charlottenburg-Wilmersdorf':['Charlottenburg','Wilmersdorf'],
+      'Friedrichshain-Kreuzberg':['Friedrichshain','Kreuzberg'],
+      'Steglitz-Zehlendorf':['Steglitz','Zehlendorf'],
+      'Tempelhof-Schöneberg':['Tempelhof','Schöneberg'],
+      'Treptow-Köpenick':['Treptow','Köpenick'],
+      'Marzahn-Hellersdorf':['Marzahn','Hellersdorf']
+    };
+    let mode='life',selected='districts',selectedArea='Charlottenburg-Wilmersdorf';
+    const routeList=document.getElementById('routeList'),mapCanvas=document.getElementById('mapCanvas'),detailPanel=document.getElementById('detailPanel');
+    function linkHtml(key){const item=sources[key];return '<a href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+item[0]+' ↗</a>'}
+    function currentItems(){return guide[mode]}
+    function districtScene(){
+      const data=window.WELL_BERLIN_MAP;
+      if(!data)return '<div class="info-box" style="position:absolute;top:45%;left:10%;right:10%">구역 지도 자산을 확인해 주세요.</div>';
+      const boroughs=data.boroughs.map((borough,i)=>{
+        const label=boroughLabels[borough.name]||[borough.name];
+        const lines=label.length===1?'<tspan x="'+borough.x+'" dy="0">'+label[0]+'</tspan>':'<tspan x="'+borough.x+'" dy="-5">'+label[0]+'</tspan><tspan x="'+borough.x+'" dy="12">'+label[1]+'</tspan>';
+        return '<g class="borough-group'+(selectedArea===borough.name?' selected':'')+'" data-area="'+borough.name+'" role="button" tabindex="0" aria-label="'+borough.name+' 구역 보기" aria-pressed="'+(selectedArea===borough.name?'true':'false')+'"><title>'+borough.name+'</title><path class="borough-shape" fill="'+boroughColors[i%boroughColors.length]+'" fill-rule="evenodd" d="'+borough.path+'"></path><text class="borough-label" x="'+borough.x+'" y="'+borough.y+'">'+lines+'</text></g>';
+      }).join('');
+      const x=data.office.x,y=data.office.y;
+      const office='<a class="borough-map-link" href="'+sources.officeMap[1]+'" target="_blank" rel="noopener noreferrer" aria-label="노타 사무실 Bismarckstraße 10–12 구글 지도에서 열기"><line x1="'+x+'" y1="'+y+'" x2="'+(x-12)+'" y2="'+(y-42)+'" stroke="#2455e8" stroke-width="2" stroke-dasharray="4 3"></line><rect class="office-tag" x="'+(x-100)+'" y="'+(y-68)+'" width="109" height="27" rx="8"></rect><text class="office-tag-text" x="'+(x-91)+'" y="'+(y-50)+'">🏢 NOTA OFFICE</text><circle class="office-ring" cx="'+x+'" cy="'+y+'" r="13"></circle><circle class="office-dot" cx="'+x+'" cy="'+y+'" r="7"></circle></a>';
+      return '<svg class="borough-map" viewBox="0 0 '+data.width+' '+data.height+'" role="group" aria-label="베를린 12개 행정구역 경계와 노타 사무실 위치"><rect width="'+data.width+'" height="'+data.height+'" fill="#eaf3f8"></rect>'+boroughs+office+'</svg>';
+    }
+    function navigate(nextMode,nextId,focus){
+      if(!guide[nextMode])return;
+      mode=nextMode;selected=guide[mode].some(item=>item.id===nextId)?nextId:guide[mode][0].id;
+      if(location.hash!=='#'+mode+'/'+selected)history.replaceState(null,'','#'+mode+'/'+selected);
+      render();
+      if(focus){const heading=detailPanel.querySelector('h3');if(heading)heading.focus({preventScroll:true})}
+    }
+    function render(){
+      document.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.mode===mode)));
+      const items=currentItems(),index=items.findIndex(item=>item.id===selected),item=items[index];
+      routeList.innerHTML=items.map((entry,i)=>'<button type="button" class="route-button'+(entry.id===selected?' active':'')+'" data-topic="'+entry.id+'" aria-current="'+(entry.id===selected?'page':'false')+'"><span class="route-num">'+String(i+1).padStart(2,'0')+'</span><span>'+entry.label+'</span></button>').join('');
+      const showDistrictMap=mode==='life'&&selected==='districts';
+      mapCanvas.innerHTML=showDistrictMap?districtScene():(mode==='life'?lifeScene:workScene)+items.map(entry=>'<button type="button" class="map-pin'+(entry.id===selected?' active':'')+'" data-topic="'+entry.id+'" style="left:'+entry.x+'%;top:'+entry.y+'%" aria-label="'+entry.label+' 안내 열기" aria-current="'+(entry.id===selected?'true':'false')+'"><span class="pin-icon" aria-hidden="true">'+entry.icon+'</span><span class="pin-text">'+entry.label+'</span></button>').join('');
+      document.getElementById('mapModeLabel').textContent=showDistrictMap?'BERLIN · 12 BEZIRKE':mode==='life'?'BERLIN LIFE MAP':'NOTA WORK MAP';
+      document.getElementById('mapFoot').textContent=showDistrictMap?'경계: Geoportal Berlin / ALKIS · 위치: 제공 주소':'탐색용 개념도 · 실제 위치·축척과 무관';
+      document.getElementById('mapCount').textContent=showDistrictMap?'12개 구역':String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+      detailPanel.innerHTML='<div class="detail-top"><span class="detail-kicker">'+(mode==='life'?'BERLIN LIFE':'NOTA WORK')+' · '+String(index+1).padStart(2,'0')+'</span><span class="detail-index">'+String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')+'</span></div><h3 tabindex="-1">'+item.title+'</h3><p class="detail-lead">'+item.lead+'</p><div class="detail-body">'+item.body+'</div><div class="source-row"><span>'+(item.source.length?'REFERENCE / SOURCE':'INTERNAL NOTE')+'</span>'+(item.source.length?item.source.map(linkHtml).join(''):'사내 세부 절차는 운영팀 확인 후 업데이트')+'</div>';
+      if(item.id==='districts')renderAreas();
+    }
+    function renderAreas(){
+      const grid=document.getElementById('areaGrid'),info=document.getElementById('areaInfo');
+      if(!grid||!info)return;
+      grid.innerHTML=Object.entries(areas).map(([id,value])=>'<button type="button" data-area="'+id+'" aria-pressed="'+(id===selectedArea?'true':'false')+'">'+value[0]+'</button>').join('');
+      info.innerHTML='<strong>'+areas[selectedArea][0]+'</strong><p>'+areas[selectedArea][1]+'</p>'+profilesHtml(selectedArea);
+      mapCanvas.querySelectorAll('.borough-group').forEach(group=>{const active=group.dataset.area===selectedArea;group.classList.toggle('selected',active);group.setAttribute('aria-pressed',String(active))});
+    }
+    function buildPrint(){
+      const all=document.getElementById('printAll');
+      const areaSummary=districtScene()+Object.entries(areas).map(([id,value])=>'<div class="print-neighborhood"><strong>'+value[0]+'</strong><p>'+value[1]+'</p>'+profilesHtml(id)+'</div>').join('');
+      all.innerHTML='<div class="print-title"><h1>WELL 인턴 적응 가이드</h1><p>Nota · Berlin · 2026년 12월 기준 · 공식 정보와 사내 정책은 시작 전 재확인</p></div>'+Object.entries(guide).map(([key,items])=>'<section class="print-group"><h2>'+(key==='life'?'01 베를린 생활':'02 노타에서 일하기')+'</h2>'+items.map(item=>'<div class="print-card'+(item.id==='districts'?' district-print':'')+'"><h3>'+item.icon+' '+item.title+'</h3><p class="detail-lead">'+item.lead+'</p>'+item.body.replace('<div class="area-grid" id="areaGrid"></div><div class="info-box" id="areaInfo"></div>',areaSummary)+(item.source.length?'<p>출처: '+item.source.map(linkHtml).join(' · ')+'</p>':'')+'</div>').join('')+'</section>').join('');
+    }
+    document.addEventListener('click',event=>{
+      const modeButton=event.target.closest('[data-mode]');
+      if(modeButton){navigate(modeButton.dataset.mode,guide[modeButton.dataset.mode][0].id,false);return}
+      const topicButton=event.target.closest('[data-topic]');
+      if(topicButton){navigate(mode,topicButton.dataset.topic,true);return}
+      const areaButton=event.target.closest('[data-area]');
+      if(areaButton){selectedArea=areaButton.dataset.area;renderAreas()}
+    });
+    document.addEventListener('keydown',event=>{
+      if((event.key==='Enter'||event.key===' ')&&event.target.matches('.borough-group')){
+        event.preventDefault();selectedArea=event.target.dataset.area;renderAreas()
+      }
+    });
+    document.getElementById('printButton').addEventListener('click',()=>window.print());
+    window.addEventListener('hashchange',()=>{const parts=location.hash.slice(1).split('/');navigate(parts[0],parts[1],false)});
+    const initial=location.hash.slice(1).split('/');
+    if(guide[initial[0]]){mode=initial[0];selected=guide[mode].some(item=>item.id===initial[1])?initial[1]:guide[mode][0].id}
+    render();buildPrint();
+  </script>
+</body>
+</html>
